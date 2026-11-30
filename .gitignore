@@ -1,8 +1,8 @@
 .idea/
 out/
 target/
+.smarttomcat/
 *.class
 *.log
-druid.properties
 .DS_Store
 Thumbs.db
