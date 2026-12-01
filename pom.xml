@@ -17,19 +17,26 @@
     </properties>
 
     <dependencies>
-        <!-- Servlet API（Tomcat 8.5 内置，编译期使用，scope=provided） -->
+        <!--
+            【修改】Servlet API 升级到 4.0.1（JavaEE 8 / Servlet 4.0）
+            原为 3.1.0，与本机 Tomcat 9.0.116 及实验要求的 JavaEE8 不匹配。
+            scope=provided：容器（Tomcat）自带该 API，不能打进 war，否则会和容器类冲突。
+        -->
         <dependency>
             <groupId>javax.servlet</groupId>
             <artifactId>javax.servlet-api</artifactId>
-            <version>3.1.0</version>
+            <version>4.0.1</version>
             <scope>provided</scope>
         </dependency>
 
-        <!-- JSP API -->
+        <!--
+            【修改】JSP API 同步升级到 2.3.3，与 JavaEE8 保持一致。
+            scope=provided：同样由 Tomcat 提供。
+        -->
         <dependency>
             <groupId>javax.servlet.jsp</groupId>
             <artifactId>javax.servlet.jsp-api</artifactId>
-            <version>2.3.1</version>
+            <version>2.3.3</version>
             <scope>provided</scope>
         </dependency>
 
@@ -83,7 +90,14 @@
     </dependencies>
 
     <build>
-        <finalName>office-supply-system</finalName>
+        <!--
+            【修改】finalName 决定 war 包名，也就是部署到 Tomcat 后的上下文路径。
+            原值 office-supply-system 会得到 /office-supply-system/hello 的访问地址。
+            这里改为 final，与实验要求的 http://localhost:8080/final assignment/hello 对应
+            （注意：最终上下文路径是 final assignment，中间有空格，浏览器访问需写成 %20）。
+            如果你希望访问地址不带空格，把下面的值改成 final-assignment 之类的单词即可。
+        -->
+        <finalName>final assignment</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

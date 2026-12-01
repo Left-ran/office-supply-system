@@ -49,7 +49,7 @@ public class IndexServlet extends BaseServlet {
         // 我的申请数（当前登录用户）
         request.setAttribute("myApplyCount", user == null ? 0L : applyService.countMine(user.getId()));
 
-        forward(request, response, "/welcome.jsp");
+        forward(request, response, "/WEB-INF/views/welcome.jsp");
     }
 
     /**

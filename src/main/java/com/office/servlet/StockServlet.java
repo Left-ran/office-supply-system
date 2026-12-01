@@ -50,7 +50,7 @@ public class StockServlet extends BaseServlet {
         request.setAttribute("keyword", keyword);
         request.setAttribute("warningOnly", false);
         putPage(request, page);
-        forward(request, response, "/stock/stockList.jsp");
+        forward(request, response, "/WEB-INF/views/stock/stockList.jsp");
     }
 
     /**
@@ -67,7 +67,7 @@ public class StockServlet extends BaseServlet {
         request.setAttribute("keyword", keyword);
         request.setAttribute("warningOnly", true);
         putPage(request, page);
-        forward(request, response, "/stock/stockList.jsp");
+        forward(request, response, "/WEB-INF/views/stock/stockList.jsp");
     }
 
     /**
@@ -81,7 +81,7 @@ public class StockServlet extends BaseServlet {
             e.printStackTrace();
             request.setAttribute("goodsList", Collections.emptyList());
         }
-        forward(request, response, "/stock/inboundForm.jsp");
+        forward(request, response, "/WEB-INF/views/stock/inboundForm.jsp");
     }
 
     /**

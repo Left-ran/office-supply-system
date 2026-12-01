@@ -51,7 +51,7 @@ public class AuditServlet extends BaseServlet {
         request.setAttribute("queryString", "&keyword=" + (keyword == null ? "" : keyword));
         request.setAttribute("keyword", keyword);
         putPage(request, page);
-        forward(request, response, "/audit/auditList.jsp");
+        forward(request, response, "/WEB-INF/views/audit/auditList.jsp");
     }
 
     /**
@@ -65,7 +65,7 @@ public class AuditServlet extends BaseServlet {
             return;
         }
         request.setAttribute("apply", apply);
-        forward(request, response, "/audit/auditDetail.jsp");
+        forward(request, response, "/WEB-INF/views/audit/auditDetail.jsp");
     }
 
 

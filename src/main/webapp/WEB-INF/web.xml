@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    【修改】web-app 版本由 3.1 升级为 4.0，与 JavaEE8 / Servlet 4.0.1 匹配。
+    【关键】metadata-complete 必须为 false（或不写默认 false），
+    只有这样才能让容器扫描并加载 @WebServlet / @WebFilter 注解。
+    如果误写成 metadata-complete="true"，所有注解都会失效，
+    HelloServlet 将无法注册，访问 /hello 直接 404。
+-->
 <web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
-                             http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
-         version="3.1">
+                             http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0"
+         metadata-complete="false">
 
-    <display-name>office-supply-system</display-name>
+    <display-name>final assignment</display-name>
 
     <!-- 欢迎页：由 LoginFilter 拦截未登录访问，登录后 index.jsp 展示主页框架 -->
     <welcome-file-list>

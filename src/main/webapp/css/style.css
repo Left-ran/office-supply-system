@@ -1,41 +1,36 @@
 /* ==========================================================
-   office-supply-system 全局样式（统一商务蓝主题）
+   office-supply-system 全局样式
    企业办公用品采购与领用管理系统
 
-   【精简改造说明】
-   系统仅保留四个核心模块：采购管理 / 库存管理 / 领用管理 / 审批管理。
-   本文件为全站唯一样式文件，所有页面共用，类名保持不变，
-   因此各模块 JSP 无需重复定义样式即可获得统一的商务蓝外观。
+   【本次改版】全站 JSP 统一为与 login.jsp 一致的"商务简约"风格
+   —— 只改前端样式，后端功能 / 表单 action / Servlet 跳转完全不变
+   —— 所有原有类名保持不变，各页面 JSP 结构无需改动
 
-   设计规范：
-   1. 主题色：主色 #1677ff（商务蓝），浅蓝 #e8f3ff，边框 #e5e7eb，背景 #f5f7fa
-   2. 字体层级：
-      - 页面主标题 28px 加粗 #1f2937
-      - 模块 / 卡片标题 20px 加粗
-      - 表单 label 与表格表头 16px
-      - 正文与表格内容 15px
-      - 备注提示小字 13px 灰 #6b7280
-   3. 卡片式布局：圆角 8px + 柔和阴影 + 内边距 24px
-   4. 顶部固定蓝色导航栏，侧边菜单选中项浅蓝高亮
-   5. 表格：表头浅蓝底、隔行浅底、hover 行高亮
-   6. 按钮：主操作（新增/提交/登录）蓝色，取消/重置灰色
-   7. 简约稳重，仅保留轻微 hover 变化，无花哨动画
+   设计规范（与 login.jsp 完全一致）：
+   1. 页面背景：#f5f7fa 浅灰白
+   2. 卡片：白色、圆角 12px、柔和阴影、内边距充足
+   3. 主标题：#163a70 深蓝色；次要文字：#8c93a1 浅灰
+   4. 输入框：圆角 6px，hover 边框变色、focus 深蓝 + 外发光
+   5. 主按钮：#163a70 深蓝底白字，hover 加深至 #0f2b56
+   6. 去掉默认蓝色超链接，统一为深蓝 / 中性灰文字
+   7. 简约稳重，仅轻微 hover 变化，无花哨动画
    ========================================================== */
+
 /* ---------- 主题变量 ---------- */
 :root {
-    --primary: #1677ff;          /* 主色 商务蓝 */
-    --primary-dark: #0958d9;     /* 主色 hover */
-    --primary-light: #e8f3ff;    /* 次要浅蓝 */
-    --border: #e5e7eb;           /* 边框浅灰 */
-    --bg: #f5f7fa;               /* 页面背景 */
-    --text-main: #1f2937;        /* 主文字 深黑 */
+    --primary: #163a70;          /* 主色 深蓝（与登录页主标题一致） */
+    --primary-dark: #0f2b56;     /* 主色 hover 加深 */
+    --primary-light: #eef3fa;    /* 深蓝的极浅底色（菜单高亮、表头） */
+    --border: #dfe3e8;           /* 边框浅灰（与登录页输入框边框一致） */
+    --border-light: #eef1f5;     /* 更浅的分隔线 */
+    --bg: #f5f7fa;               /* 页面背景 浅灰白 */
+    --text-main: #163a70;        /* 主标题 深蓝 */
     --text-body: #374151;        /* 正文 */
-    --text-muted: #6b7280;       /* 提示灰 */
-    --danger: #d93026;           /* 危险 / 驳回 */
-    --warning: #d97706;          /* 警示 */
-    --success: #16a34a;          /* 成功 */
+    --text-muted: #8c93a1;       /* 次要文字 浅灰（与登录页副标题一致） */
+    --danger: #cf1322;           /* 危险 / 驳回 */
+    --warning: #b26a00;          /* 警示 */
+    --success: #1a7f37;          /* 成功 */
 }
-
 
 * {
     box-sizing: border-box;
@@ -49,22 +44,22 @@ html, body {
 body {
     font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Helvetica Neue",
     Arial, sans-serif;
-    font-size: 15px;              /* 正文统一 15px */
+    font-size: 15px;
     line-height: 1.6;
     color: var(--text-body);
     background: var(--bg);
     -webkit-font-smoothing: antialiased;
 }
 
-/* 页面主标题层级 28px */
+/* ---------- 标题层级 ---------- */
 h1 {
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 700;
     color: var(--text-main);
-    margin: 0 0 8px;
+    margin: 0 0 10px;
+    letter-spacing: .5px;
 }
 
-/* 模块小标题 / 卡片标题层级 20px */
 h2, h3, h4 {
     font-size: 20px;
     font-weight: 700;
@@ -72,160 +67,71 @@ h2, h3, h4 {
     margin: 0 0 16px;
 }
 
+/* ---------- 去掉默认蓝色超链接，统一文字样式 ---------- */
 a {
-    color: var(--primary);
+    color: var(--text-muted);
     text-decoration: none;
-    transition: color .15s ease;
+    transition: color .18s ease;
 }
 
 a:hover {
-    color: var(--primary-dark);
+    color: var(--primary);
     text-decoration: none;
 }
 
-/* 卡片内部二级小标题（如“申请明细”“采购明细”） */
-.section-title {
-    margin: 24px 0 12px;
-    padding-left: 10px;
-    border-left: 3px solid var(--primary);
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text-main);
-    line-height: 1.3;
+/* 表格操作列里的链接用主色，更醒目 */
+.data-table td.op a,
+a.link-primary {
+    color: var(--primary);
 }
 
-/* ---------- 通用卡片 ---------- */
+.data-table td.op a:hover {
+    color: var(--primary-dark);
+}
+
+/* 删除类链接 */
+a.link-danger {
+    color: var(--danger);
+}
+
+/* ==========================================================
+   卡片
+   ========================================================== */
 .card-box,
 .panel {
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(17, 24, 39, .06), 0 1px 2px rgba(17, 24, 39, .04);
-    padding: 24px;
+    background: #ffffff;
+    border-radius: 12px;                 /* 与登录卡片一致 */
+    box-shadow: 0 4px 24px rgba(22, 58, 112, .08), 0 1px 4px rgba(22, 58, 112, .04);
+    padding: 32px;                       /* 内边距充足 */
     margin-bottom: 20px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-light);
 }
 
-/* 卡片标题（带左侧蓝色竖条） */
 .panel-title,
 .card-title {
     font-size: 20px;
     font-weight: 700;
     color: var(--text-main);
-    margin: 0 0 20px;
-    padding-left: 12px;
-    border-left: 4px solid var(--primary);
+    margin: 0 0 24px;
+    padding: 0 0 14px;
+    border-bottom: 1px solid var(--border-light);
     line-height: 1.3;
 }
 
-/* ---------- 登录页 ---------- */
-.login-body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    background: var(--bg);
-    /* 【修改】登录页背景改为浅灰蓝，突出居中的白色登录卡片 */
-    background-image: linear-gradient(160deg, #e8f3ff 0%, #f5f7fa 55%, #eef2f7 100%);
-    padding: 24px;
-}
-
-.login-box {
-    width: 100%;
-    max-width: 420px;
-    padding: 40px 36px 32px;
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 8px 28px rgba(22, 119, 255, .10), 0 2px 8px rgba(17, 24, 39, .06);
-    border: 1px solid var(--border);
-}
-
-.login-box h1 {
-    font-size: 28px;
+/* 卡片内二级小标题 */
+.section-title {
+    margin: 26px 0 14px;
+    font-size: 18px;
     font-weight: 700;
-    text-align: center;
-    color: var(--primary);        /* 蓝色标题 */
-    margin: 0 0 10px;
-    letter-spacing: 1px;
+    color: var(--text-main);
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--border-light);
+    line-height: 1.3;
 }
 
-.login-box .sub-title {
-    margin-bottom: 28px;
-    font-size: 13px;              /* 提示小字 13px 灰色 */
-    text-align: center;
-    color: var(--text-muted);
-    letter-spacing: .5px;
-}
-
-.login-box .form-row {
-    margin-bottom: 18px;
-}
-
-.login-box input[type=text],
-.login-box input[type=password] {
-    width: 100%;
-    height: 44px;
-    padding: 0 14px;
-    border: 1px solid var(--border);
-    border-radius: 8px;           /* 输入框圆角 */
-    font-size: 15px;
-    font-family: inherit;
-    color: var(--text-body);
-    background: #fff;
-    outline: none;
-    transition: border-color .15s ease, box-shadow .15s ease;
-}
-
-.login-box input[type=text]:focus,
-.login-box input[type=password]:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(22, 119, 255, .12);
-}
-
-/* 登录按钮：全屏宽 蓝底 hover 变色 */
-.login-box button {
-    width: 100%;
-    height: 46px;
-    margin-top: 8px;
-    border: none;
-    border-radius: 8px;
-    background: var(--primary);
-    color: #fff;
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 4px;
-    cursor: pointer;
-    transition: background-color .15s ease, box-shadow .15s ease;
-}
-
-.login-box button:hover {
-    background: var(--primary-dark);
-    box-shadow: 0 4px 12px rgba(22, 119, 255, .28);
-}
-
-.login-box button:active {
-    background: #0847b0;
-}
-
-.login-box .error {
-    margin-bottom: 16px;
-    padding: 10px 14px;
-    border: 1px solid #ffccc7;
-    border-radius: 8px;
-    background: #fff2f0;
-    color: var(--danger);
-    font-size: 13px;
-}
-
-.login-box .tips {
-    margin-top: 22px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-    font-size: 13px;              /* 底部备注 13px 灰 */
-    color: var(--text-muted);
-    line-height: 1.9;
-}
-
-/* ---------- 主框架：顶部固定蓝色导航栏 ---------- */
+/* ==========================================================
+   主框架：顶部导航 + 侧边菜单
+   ========================================================== */
 .layout-header {
     position: fixed;
     top: 0;
@@ -234,62 +140,62 @@ a:hover {
     z-index: 100;
     height: 60px;
     padding: 0 32px;
-    background: var(--primary);
-    color: #fff;
+    background: var(--primary);          /* 深蓝导航，白字 */
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 2px 8px rgba(22, 119, 255, .18);
+    box-shadow: 0 2px 12px rgba(22, 58, 112, .18);
 }
 
 .layout-header .logo {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 700;
     letter-spacing: 1px;
-    color: #fff;
+    color: #ffffff;
 }
 
 .layout-header .user-info {
-    font-size: 15px;
-    color: #fff;
+    font-size: 14px;
+    color: #ffffff;
     display: flex;
     align-items: center;
     gap: 18px;
 }
 
 .layout-header .user-info span {
-    color: #fff;
-    opacity: .95;
+    color: #ffffff;
+    opacity: .92;
 }
 
 .layout-header .user-info a {
-    color: #fff;
+    color: #ffffff;
     padding: 6px 14px;
-    border: 1px solid rgba(255, 255, 255, .55);
+    border: 1px solid rgba(255, 255, 255, .5);
     border-radius: 6px;
     font-size: 14px;
-    transition: background-color .15s ease, border-color .15s ease;
+    transition: background-color .18s ease, border-color .18s ease;
 }
 
 .layout-header .user-info a:hover {
     background: rgba(255, 255, 255, .16);
-    border-color: #fff;
-    color: #fff;
+    border-color: #ffffff;
+    color: #ffffff;
 }
 
 .layout-body {
     display: flex;
-    padding-top: 60px;            /* 让出固定导航栏高度 */
+    padding-top: 60px;
     min-height: 100vh;
     background: var(--bg);
 }
 
-/* 侧边菜单 */
+/* 侧边菜单：白底卡片式 */
 .layout-side {
     width: 210px;
     flex: 0 0 210px;
-    background: #fff;
-    border-right: 1px solid var(--border);
+    background: #ffffff;
+    border-right: 1px solid var(--border-light);
     padding: 16px 0;
     position: fixed;
     top: 60px;
@@ -299,8 +205,8 @@ a:hover {
 }
 
 .layout-side .menu-group-title {
-    padding: 16px 20px 8px;
-    font-size: 13px;              /* 分组标题小字 */
+    padding: 18px 20px 8px;
+    font-size: 12px;
     color: var(--text-muted);
     letter-spacing: 1px;
 }
@@ -308,13 +214,13 @@ a:hover {
 .layout-side a {
     display: block;
     padding: 11px 20px;
-    color: var(--text-body);
+    color: var(--text-body);             /* 菜单默认不用蓝色 */
     font-size: 15px;
     border-left: 3px solid transparent;
-    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
 }
 
-/* 选中菜单项高亮浅蓝 */
+/* 选中 / hover：深蓝浅底高亮 */
 .layout-side a:hover,
 .layout-side a.active {
     background: var(--primary-light);
@@ -331,7 +237,6 @@ a:hover {
     background: var(--bg);
 }
 
-/* 内容区整体居中，最大宽度 1200px */
 .layout-main iframe {
     width: 100%;
     height: calc(100vh - 108px);
@@ -340,14 +245,14 @@ a:hover {
     display: block;
 }
 
-/* 独立功能页容器：居中 + 最大宽度 1200px */
+/* 内容页容器：居中 + 最大宽度 */
 .page-container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 24px;
 }
 
-/* iframe 内容页（welcome / 各模块列表与表单）同样居中限宽 */
+/* iframe 内容页（welcome / 各模块页面）居中限宽 */
 body > .panel,
 body > .card-list {
     max-width: 1200px;
@@ -355,96 +260,105 @@ body > .card-list {
     margin-right: auto;
 }
 
-/* ---------- 查询表单 ---------- */
+/* ==========================================================
+   查询表单栏
+   ========================================================== */
 .search-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
-    margin-bottom: 20px;
-    padding: 16px;
+    margin-bottom: 22px;
+    padding: 18px;
     background: #fafbfc;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-light);
     border-radius: 8px;
 }
 
 .search-bar input[type=text],
 .search-bar input[type=number],
 .search-bar select {
-    height: 38px;
+    height: 40px;
     padding: 0 12px;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 15px;
+    border-radius: 6px;                  /* 与登录页输入框一致 */
+    font-size: 14px;
     font-family: inherit;
     color: var(--text-body);
-    background: #fff;
+    background: #ffffff;
     outline: none;
-    transition: border-color .15s ease, box-shadow .15s ease;
+    transition: border-color .18s ease, box-shadow .18s ease;
 }
 
 .search-bar input[type=text] {
     width: 200px;
 }
 
+.search-bar input:hover,
+.search-bar select:hover {
+    border-color: #b9c2cf;
+}
+
 .search-bar input:focus,
 .search-bar select:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(22, 119, 255, .10);
+    box-shadow: 0 0 0 3px rgba(22, 58, 112, .10);
 }
 
-/* ---------- 按钮 ---------- */
+/* ==========================================================
+   按钮：与登录页按钮统一
+   ========================================================== */
 .btn {
     display: inline-block;
-    height: 38px;
-    padding: 0 18px;
+    height: 40px;
+    padding: 0 20px;
     border: 1px solid var(--primary);
-    border-radius: 8px;
-    background: var(--primary);
-    color: #fff;
-    font-size: 15px;
+    border-radius: 6px;                  /* 与登录按钮一致 */
+    background: var(--primary);          /* 深蓝底 */
+    color: #ffffff;                      /* 白字 */
+    font-size: 14px;
+    font-weight: 600;
     font-family: inherit;
-    line-height: 36px;
+    line-height: 38px;
     text-align: center;
     cursor: pointer;
-    transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+    transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 
 .btn:hover {
-    background: var(--primary-dark);
+    background: var(--primary-dark);     /* hover 加深 */
     border-color: var(--primary-dark);
-    color: #fff;
-    box-shadow: 0 2px 8px rgba(22, 119, 255, .24);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(22, 58, 112, .22);
 }
 
-/* 重置 / 取消：灰色按钮 */
+/* 次要按钮 / 重置 / 返回：白底描边 */
 .btn-default {
-    background: #fff;
+    background: #ffffff;
     border-color: var(--border);
     color: var(--text-body);
 }
 
 .btn-default:hover {
-    background: #f3f4f6;
-    border-color: #d1d5db;
-    color: var(--text-main);
+    background: #f7f9fb;
+    border-color: #b9c2cf;
+    color: var(--primary);
     box-shadow: none;
 }
 
+/* 危险操作 */
 .btn-danger {
     background: var(--danger);
     border-color: var(--danger);
 }
 
 .btn-danger:hover {
-    background: #b91c1c;
-    border-color: #b91c1c;
-    box-shadow: 0 2px 8px rgba(217, 48, 38, .24);
+    background: #a80f1c;
+    border-color: #a80f1c;
+    box-shadow: 0 4px 12px rgba(207, 19, 34, .22);
 }
 
-/* 【修改】主操作按钮（新增 / 提交）统一使用主题蓝
-   原 btn-success 为绿色，但各列表页的“新增 xxx”“提交领用申请”“新建采购单”等
-   主操作按钮均使用该样式，按 UI 规范统一改为商务蓝，保证主操作颜色一致 */
+/* 主操作（新增 / 提交）：统一深蓝，与 .btn 一致 */
 .btn-success {
     background: var(--primary);
     border-color: var(--primary);
@@ -453,26 +367,27 @@ body > .card-list {
 .btn-success:hover {
     background: var(--primary-dark);
     border-color: var(--primary-dark);
-    box-shadow: 0 2px 8px rgba(22, 119, 255, .24);
+    box-shadow: 0 4px 12px rgba(22, 58, 112, .22);
 }
 
-
 .btn-sm {
-    height: 30px;
+    height: 32px;
     padding: 0 12px;
     font-size: 13px;
-    line-height: 28px;
+    line-height: 30px;
     border-radius: 6px;
 }
 
-/* ---------- 数据表格 ---------- */
+/* ==========================================================
+   数据表格
+   ========================================================== */
 .data-table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 15px;              /* 表格内容 15px */
-    background: #fff;
-    border: 1px solid var(--border);
+    font-size: 14px;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
     border-radius: 8px;
     overflow: hidden;
 }
@@ -481,23 +396,23 @@ body > .card-list {
 .data-table td {
     padding: 13px 14px;
     text-align: left;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-light);
     vertical-align: middle;
 }
 
-/* 表头：主题浅蓝底，字体 16px */
+/* 表头：深蓝极浅底 */
 .data-table th {
     background: var(--primary-light);
-    color: var(--text-main);
-    font-size: 16px;
-    font-weight: 600;
+    color: var(--text-main);             /* 表头用深蓝字 */
+    font-size: 14px;
+    font-weight: 700;
     white-space: nowrap;
-    border-bottom: 1px solid #d6e7ff;
+    border-bottom: 1px solid #dde6f2;
 }
 
-/* 隔行浅底色 */
+/* 隔行浅底 */
 .data-table tbody tr:nth-child(even) td {
-    background: #fbfcfe;
+    background: #fafbfd;
 }
 
 /* hover 行高亮 */
@@ -511,22 +426,22 @@ body > .card-list {
 
 .data-table td.op a {
     margin-right: 12px;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .data-table td.op a:last-child {
     margin-right: 0;
 }
 
-/* 库存预警行：浅红底 */
+/* 库存预警行 */
 .data-table tr.warning-row td,
 .data-table tbody tr.warning-row:nth-child(even) td {
-    background: #fff1f0 !important;
+    background: #fff2f0 !important;
     color: var(--danger);
 }
 
 .data-table tr.warning-row:hover td {
-    background: #ffe4e1 !important;
+    background: #ffe9e6 !important;
 }
 
 .warning-tag {
@@ -535,18 +450,20 @@ body > .card-list {
     padding: 1px 7px;
     border-radius: 4px;
     background: var(--danger);
-    color: #fff;
-    font-size: 13px;
+    color: #ffffff;
+    font-size: 12px;
     line-height: 18px;
 }
 
-/* ---------- 状态标签 ---------- */
+/* ==========================================================
+   状态标签
+   ========================================================== */
 .tag {
     display: inline-block;
     padding: 3px 10px;
     border-radius: 12px;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 600;
     line-height: 18px;
     white-space: nowrap;
 }
@@ -562,12 +479,12 @@ body > .card-list {
 }
 
 .tag-ok {
-    background: #f0fdf4;
+    background: #f0f9f2;
     color: var(--success);
 }
 
 .tag-reject {
-    background: #fff1f0;
+    background: #fff2f0;
     color: var(--danger);
 }
 
@@ -576,15 +493,17 @@ body > .card-list {
     color: var(--text-muted);
 }
 
-/* ---------- 分页条 ---------- */
+/* ==========================================================
+   分页条
+   ========================================================== */
 .pagination {
-    margin-top: 22px;
+    margin-top: 24px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: 6px;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .pagination .total {
@@ -603,10 +522,10 @@ body > .card-list {
     padding: 0 10px;
     border: 1px solid var(--border);
     border-radius: 6px;
-    background: #fff;
+    background: #ffffff;
     color: var(--text-body);
-    font-size: 15px;
-    transition: all .15s ease;
+    font-size: 14px;
+    transition: all .18s ease;
 }
 
 .pagination a:hover {
@@ -618,39 +537,40 @@ body > .card-list {
 .pagination .current {
     background: var(--primary);
     border-color: var(--primary);
-    color: #fff;
+    color: #ffffff;
 }
 
 .pagination .disabled {
     color: #c0c4cc;
-    background: #f5f7fa;
+    background: #f7f9fb;
     cursor: not-allowed;
 }
 
-/* ---------- 表单页 ---------- */
+/* ==========================================================
+   表单页
+   ========================================================== */
 .form-table {
     width: 100%;
-    font-size: 15px;
+    font-size: 14px;
     border-collapse: separate;
     border-spacing: 0;
 }
 
-/* 表单 label：16px */
 .form-table th {
     width: 150px;
     padding: 14px 16px;
     background: #fafbfc;
-    color: var(--text-main);
+    color: var(--text-main);             /* label 用深蓝 */
     text-align: right;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
     vertical-align: top;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-light);
 }
 
 .form-table td {
     padding: 14px 16px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-light);
 }
 
 .form-table tr:last-child th,
@@ -658,34 +578,47 @@ body > .card-list {
     border-bottom: none;
 }
 
+/* 表单输入控件：与登录页输入框一致 */
 .form-table input[type=text],
 .form-table input[type=number],
 .form-table input[type=password],
 .form-table select,
 .form-table textarea {
     width: 320px;
-    padding: 9px 12px;
+    padding: 10px 14px;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 15px;
+    border-radius: 6px;
+    font-size: 14px;
     font-family: inherit;
     color: var(--text-body);
-    background: #fff;
+    background: #ffffff;
     outline: none;
-    transition: border-color .15s ease, box-shadow .15s ease;
+    transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
 }
 
 .form-table textarea {
-    height: 84px;
+    height: 88px;
     resize: vertical;
     line-height: 1.6;
+}
+
+.form-table input:hover,
+.form-table select:hover,
+.form-table textarea:hover {
+    border-color: #b9c2cf;
 }
 
 .form-table input:focus,
 .form-table select:focus,
 .form-table textarea:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(22, 119, 255, .10);
+    background: #fdfefe;
+    box-shadow: 0 0 0 3px rgba(22, 58, 112, .10);
+}
+
+.form-table input::placeholder,
+.form-table textarea::placeholder {
+    color: #a8b0bd;
 }
 
 .form-table .required {
@@ -701,18 +634,20 @@ body > .card-list {
 }
 
 .form-footer {
-    padding: 22px 0 0 166px;
+    padding: 24px 0 0 166px;
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
 }
 
-/* ---------- 提示信息 ---------- */
+/* ==========================================================
+   提示信息
+   ========================================================== */
 .alert {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
     padding: 12px 16px;
-    border-radius: 8px;
-    font-size: 15px;
+    border-radius: 6px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
@@ -724,55 +659,56 @@ body > .card-list {
 
 .alert-success {
     background: var(--primary-light);
-    border: 1px solid #bfdbfe;
+    border: 1px solid #d8e4f4;
     color: var(--primary);
 }
 
-/* 提示小字 13px 灰 */
+/* 备注提示小字 */
 .tips-text,
 .form-table div[style*="font-size:12px"] {
     font-size: 13px !important;
     color: var(--text-muted) !important;
 }
 
-/* ---------- 首页看板卡片 ---------- */
+/* ==========================================================
+   首页看板卡片
+   ========================================================== */
 .card-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 18px;
     margin-bottom: 20px;
 }
 
 .card {
-    flex: 1 1 190px;
-    padding: 20px 22px;
-    background: #fff;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--primary);
-    box-shadow: 0 1px 3px rgba(17, 24, 39, .06);
-    transition: box-shadow .15s ease;
+    flex: 1 1 200px;
+    padding: 24px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 4px 24px rgba(22, 58, 112, .08), 0 1px 4px rgba(22, 58, 112, .04);
+    transition: box-shadow .18s ease;
 }
 
 .card:hover {
-    box-shadow: 0 4px 12px rgba(22, 119, 255, .12);
+    box-shadow: 0 6px 28px rgba(22, 58, 112, .14);
 }
 
 .card .card-label {
-    font-size: 15px;
+    font-size: 14px;
     color: var(--text-muted);
 }
 
 .card .card-value {
     margin-top: 10px;
-    font-size: 28px;              /* 数值使用主标题字号，醒目 */
+    font-size: 30px;
     font-weight: 700;
-    color: var(--primary);
+    color: var(--primary);               /* 数值用深蓝 */
     line-height: 1.2;
 }
 
 .card.danger {
-    border-left-color: var(--danger);
+    border-left: 4px solid var(--danger);
 }
 
 .card.danger .card-value {
@@ -780,7 +716,7 @@ body > .card-list {
 }
 
 .card.warning {
-    border-left-color: var(--warning);
+    border-left: 4px solid var(--warning);
 }
 
 .card.warning .card-value {
@@ -788,41 +724,48 @@ body > .card-list {
 }
 
 .card.success {
-    border-left-color: var(--success);
+    border-left: 4px solid var(--success);
 }
 
 .card.success .card-value {
     color: var(--success);
 }
 
-/* ---------- 明细编辑表格 ---------- */
+/* 默认卡片左侧深蓝条 */
+.card {
+    border-left: 4px solid var(--primary);
+}
+
+/* ==========================================================
+   明细编辑表格（采购 / 领用明细行）
+   ========================================================== */
 .item-table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 15px;
-    border: 1px solid var(--border);
+    font-size: 14px;
+    border: 1px solid var(--border-light);
     border-radius: 8px;
     overflow: hidden;
 }
 
 .item-table th,
 .item-table td {
-    padding: 10px 12px;
+    padding: 11px 12px;
     text-align: left;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-light);
 }
 
 .item-table th {
     background: var(--primary-light);
     color: var(--text-main);
-    font-size: 16px;
-    font-weight: 600;
-    border-bottom: 1px solid #d6e7ff;
+    font-size: 14px;
+    font-weight: 700;
+    border-bottom: 1px solid #dde6f2;
 }
 
 .item-table tbody tr:nth-child(even) td {
-    background: #fbfcfe;
+    background: #fafbfd;
 }
 
 .item-table tbody tr:hover td {
@@ -837,30 +780,38 @@ body > .card-list {
 .item-table input[type=text],
 .item-table select {
     width: 100%;
-    padding: 7px 10px;
+    padding: 8px 10px;
     border: 1px solid var(--border);
     border-radius: 6px;
-    font-size: 15px;
+    font-size: 14px;
     font-family: inherit;
     color: var(--text-body);
     outline: none;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.item-table input:hover,
+.item-table select:hover {
+    border-color: #b9c2cf;
 }
 
 .item-table input:focus,
 .item-table select:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(22, 119, 255, .10);
+    box-shadow: 0 0 0 3px rgba(22, 58, 112, .10);
 }
 
-/* ---------- 提示页 / 无权限页 ---------- */
+/* ==========================================================
+   提示页 / 无权限页 / 错误页
+   ========================================================== */
 .message-box {
     max-width: 560px;
     margin: 100px auto;
     padding: 40px 36px;
-    background: #fff;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    box-shadow: 0 8px 28px rgba(17, 24, 39, .08);
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 4px 24px rgba(22, 58, 112, .08), 0 1px 4px rgba(22, 58, 112, .04);
     text-align: center;
 }
 
@@ -874,7 +825,7 @@ body > .card-list {
 .message-box p {
     margin-bottom: 26px;
     color: var(--text-muted);
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.9;
 }
 
@@ -882,40 +833,39 @@ body > .card-list {
     margin: 0 6px;
 }
 
-/* ---------- 详情页 ---------- */
+/* ==========================================================
+   详情页
+   ========================================================== */
 .detail-table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 15px;
-    border: 1px solid var(--border);
+    font-size: 14px;
+    border: 1px solid var(--border-light);
     border-radius: 8px;
     overflow: hidden;
 }
 
 .detail-table th {
     width: 140px;
-    padding: 12px 14px;
+    padding: 13px 14px;
     background: #fafbfc;
     color: var(--text-main);
     text-align: right;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-light);
 }
 
 .detail-table td {
-    padding: 12px 14px;
+    padding: 13px 14px;
     color: var(--text-body);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-light);
 }
 
-.detail-table tr:last-child th,
-.detail-table tr:last-child td {
-    border-bottom: none;
-}
-
-/* ---------- 小屏适配 ---------- */
+/* ==========================================================
+   小屏适配
+   ========================================================== */
 @media (max-width: 1100px) {
     .layout-side {
         width: 180px;
@@ -925,6 +875,10 @@ body > .card-list {
     .layout-main {
         margin-left: 180px;
         padding: 16px;
+    }
+
+    .panel {
+        padding: 24px;
     }
 
     .form-table input[type=text],
@@ -941,3 +895,811 @@ body > .card-list {
     }
 }
 
+/* ==========================================================
+   【新增】官网式首页布局（index.jsp 使用）
+   顶部固定横向导航 + banner + 分区板块 + 功能入口卡片
+   配色沿用：#f5f7fa 背景 / 白色卡片 / #163a70 深蓝
+   ========================================================== */
+
+.portal-body {
+    background: var(--bg);
+}
+
+/* ---------- 顶部固定横向导航栏 ---------- */
+.portal-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    background: var(--primary);
+    box-shadow: 0 2px 12px rgba(22, 58, 112, .18);
+}
+
+.portal-header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    height: 64px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* 左侧站点名 */
+.portal-logo {
+    flex: 0 0 auto;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.portal-logo:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* 中间横向菜单 */
+.portal-nav {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+}
+
+.portal-nav a {
+    display: block;
+    padding: 9px 18px;
+    border-radius: 6px;
+    color: rgba(255, 255, 255, .88);
+    font-size: 15px;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color .18s ease, color .18s ease;
+}
+
+.portal-nav a:hover {
+    background: rgba(255, 255, 255, .14);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* 选中项：白色浅底 + 深蓝字 */
+.portal-nav a.active {
+    background: #ffffff;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* 右侧用户信息 */
+.portal-user {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.portal-user-name {
+    font-weight: 600;
+}
+
+.portal-user-role {
+    padding: 2px 10px;
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 12px;
+    font-size: 12px;
+    opacity: .95;
+}
+
+.portal-logout {
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color .18s ease, border-color .18s ease;
+}
+
+.portal-logout:hover {
+    background: rgba(255, 255, 255, .16);
+    border-color: #ffffff;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* ---------- 主体容器 ---------- */
+.portal-main {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 88px 24px 32px;   /* 顶部留出固定导航高度 */
+}
+
+/* ---------- banner 区 ---------- */
+.portal-banner {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    border-left: 5px solid var(--primary);
+    box-shadow: 0 4px 24px rgba(22, 58, 112, .08), 0 1px 4px rgba(22, 58, 112, .04);
+    padding: 48px 44px;
+    margin-bottom: 24px;
+}
+
+.banner-title {
+    margin: 0 0 14px;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 1px;
+    line-height: 1.35;
+}
+
+.banner-desc {
+    margin: 0 0 22px;
+    max-width: 760px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-muted);
+}
+
+.banner-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.banner-meta b {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.banner-sep {
+    margin: 0 10px;
+    color: #cfd6e0;
+}
+
+/* ---------- 通用板块 ---------- */
+.portal-block {
+    margin-bottom: 24px;
+}
+
+.block-title {
+    margin: 0 0 16px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    padding-left: 12px;
+    border-left: 4px solid var(--primary);
+    line-height: 1.3;
+}
+
+.block-desc {
+    margin: 0;
+    padding: 24px 28px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 4px 24px rgba(22, 58, 112, .06);
+    font-size: 15px;
+    line-height: 1.95;
+    color: var(--text-body);
+}
+
+/* ---------- 功能入口卡片网格 ---------- */
+.portal-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.portal-card {
+    display: block;
+    padding: 28px 26px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 4px 24px rgba(22, 58, 112, .06);
+    text-decoration: none;
+    transition: box-shadow .18s ease, transform .18s ease, border-color .18s ease;
+}
+
+.portal-card:hover {
+    border-color: #c9d8ee;
+    box-shadow: 0 8px 28px rgba(22, 58, 112, .14);
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+/* 卡片图标：深蓝圆形底 + 白字 */
+.portal-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.portal-card-title {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.portal-card-desc {
+    margin: 0 0 18px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    min-height: 50px;
+}
+
+.portal-card-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.portal-card:hover .portal-card-link {
+    color: var(--primary-dark);
+}
+
+/* ---------- 内容区（iframe） ---------- */
+.portal-content {
+    margin-bottom: 24px;
+}
+
+.portal-frame-wrap {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 4px 24px rgba(22, 58, 112, .06);
+    padding: 16px;
+    overflow: hidden;
+}
+
+.portal-frame-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 720px;
+    border: none;
+    background: transparent;
+}
+
+/* ---------- 页脚 ---------- */
+.portal-footer {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 20px 24px 36px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-light);
+}
+/* ==========================================================
+   【新增】全站统一顶部导航（common/nav.jsp 使用）
+   所有功能页面复用同一结构，保证视觉一体
+   ========================================================== */
+
+/* 顶部固定导航栏：常驻页面顶端 */
+.site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 300;
+    background: var(--primary);
+    box-shadow: 0 2px 12px rgba(22, 58, 112, .18);
+}
+
+.site-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 60px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* 左侧系统名称 */
+.site-logo {
+    flex: 0 0 auto;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.site-logo:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* 右侧横向菜单 */
+.site-nav-menu {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    overflow-x: auto;
+}
+
+.site-nav-menu a {
+    position: relative;
+    display: block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    color: rgba(255, 255, 255, .88);
+    font-size: 15px;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color .18s ease, color .18s ease;
+}
+
+/* hover：底色变化 + 底部下划线 */
+.site-nav-menu a:hover {
+    background: rgba(255, 255, 255, .14);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.site-nav-menu a::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 4px;
+    height: 2px;
+    background: transparent;
+    transition: background-color .18s ease;
+}
+
+.site-nav-menu a:hover::after {
+    background: rgba(255, 255, 255, .75);
+}
+
+/* 当前菜单高亮：白底深蓝字 */
+.site-nav-menu a.active {
+    background: #ffffff;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.site-nav-menu a.active::after {
+    background: transparent;
+}
+
+/* 退出登录：右侧描边按钮 */
+.site-nav-menu a.nav-logout {
+    margin-left: 8px;
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, .5);
+    line-height: 1.4;
+}
+
+.site-nav-menu a.nav-logout:hover {
+    background: rgba(255, 255, 255, .16);
+    border-color: #ffffff;
+}
+
+.site-nav-menu a.nav-logout::after {
+    display: none;
+}
+
+/* 导航下方用户信息条 */
+.site-userbar {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    z-index: 290;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.site-userbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8px 24px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.site-userbar-inner b {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.userbar-sep {
+    margin: 0 10px;
+    color: #cfd6e0;
+}
+
+/* ==========================================================
+   功能页统一容器（所有非首页页面使用）
+   顶部自动让出 导航(60) + 用户条(33) 的高度
+   ========================================================== */
+.page-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 110px 24px 40px;
+}
+
+/* 页面标题 */
+.page-head {
+    margin-bottom: 20px;
+}
+
+.page-head h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: .5px;
+}
+
+.page-head p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+/* 功能页内的卡片不再额外限宽（由 page-wrap 控制） */
+.page-wrap .panel,
+.page-wrap .card-list {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* 导航小屏适配 */
+@media (max-width: 900px) {
+    .site-nav-inner {
+        height: auto;
+        padding: 10px 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .site-nav-menu {
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0;
+    }
+
+    .site-nav-menu a {
+        padding: 8px 11px;
+        font-size: 14px;
+    }
+
+    .site-userbar {
+        position: static;
+    }
+
+    .page-wrap {
+        padding: 16px;
+    }
+}
+
+/* ==========================================================
+   【新增】首页专用样式（农夫山泉官网式版式）
+   全宽 Banner + 宽松留白 + 图文分区模块卡片
+   ========================================================== */
+
+/* ---------- 全宽 Banner ---------- */
+.home-banner {
+    /* 顶部让出固定导航(60) + 用户条高度 */
+    margin-top: 93px;
+    background: linear-gradient(135deg, #163a70 0%, #24549b 55%, #2f68b8 100%);
+    color: #ffffff;
+    padding: 96px 24px 104px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 右侧淡色装饰圆，营造简约大气的视觉层次 */
+.home-banner::after {
+    content: "";
+    position: absolute;
+    right: -120px;
+    top: -80px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .06);
+    pointer-events: none;
+}
+
+.home-banner-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.home-banner-title {
+    margin: 0 0 18px;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffffff;
+    line-height: 1.3;
+}
+
+.home-banner-sub {
+    margin: 0 0 34px;
+    max-width: 720px;
+    font-size: 16px;
+    line-height: 1.95;
+    color: rgba(255, 255, 255, .86);
+}
+
+.home-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* Banner 上的浅色按钮 */
+.btn.btn-light {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--primary);
+}
+
+.btn.btn-light:hover {
+    background: #eef3fa;
+    border-color: #eef3fa;
+    color: var(--primary-dark);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .16);
+}
+
+/* Banner 上的描边按钮 */
+.btn.btn-outline-light {
+    background: transparent;
+    border-color: rgba(255, 255, 255, .65);
+    color: #ffffff;
+}
+
+.btn.btn-outline-light:hover {
+    background: rgba(255, 255, 255, .14);
+    border-color: #ffffff;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+/* ---------- 主内容区：宽松留白 ---------- */
+.home-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 72px 24px 40px;
+}
+
+.home-section {
+    margin-bottom: 76px;
+}
+
+.home-section:last-child {
+    margin-bottom: 40px;
+}
+
+.home-section-head {
+    margin-bottom: 28px;
+}
+
+.home-section-title {
+    margin: 0 0 10px;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 1px;
+    position: relative;
+    padding-bottom: 14px;
+}
+
+/* 标题下方短横线装饰 */
+.home-section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 48px;
+    height: 3px;
+    background: var(--primary);
+}
+
+.home-section-desc {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+/* 系统简介段落 */
+.home-intro {
+    margin: 0;
+    padding: 36px 40px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 4px 24px rgba(22, 58, 112, .06);
+    font-size: 15px;
+    line-height: 2.1;
+    color: var(--text-body);
+}
+
+/* ---------- 四大功能模块卡片 ---------- */
+.home-module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+}
+
+.home-module {
+    display: flex;
+    flex-direction: column;
+    padding: 34px 30px 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 4px 24px rgba(22, 58, 112, .06);
+    transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+}
+
+.home-module:hover {
+    border-color: #c9d8ee;
+    box-shadow: 0 12px 34px rgba(22, 58, 112, .14);
+    transform: translateY(-4px);
+}
+
+/* 模块序号 */
+.home-module-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.home-module-title {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.home-module-text {
+    margin: 0 0 18px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--text-muted);
+}
+
+.home-module-list {
+    margin: 0 0 26px;
+    padding: 0;
+    list-style: none;
+    flex: 1 1 auto;
+}
+
+.home-module-list li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--text-body);
+    line-height: 1.7;
+}
+
+.home-module-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: .55;
+}
+
+.home-module-btn {
+    align-self: flex-start;
+}
+
+/* ---------- 快捷入口 ---------- */
+.home-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.home-quick-item {
+    display: inline-block;
+    padding: 14px 26px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-body);
+    font-size: 15px;
+    text-decoration: none;
+    transition: border-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+
+.home-quick-item:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: 0 4px 14px rgba(22, 58, 112, .12);
+    text-decoration: none;
+}
+
+/* ---------- 页脚 ---------- */
+.home-footer {
+    margin-top: 20px;
+    padding: 32px 24px 44px;
+    background: #ffffff;
+    border-top: 1px solid var(--border-light);
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* ---------- 首页小屏适配 ---------- */
+@media (max-width: 900px) {
+    .home-banner {
+        margin-top: 0;
+        padding: 56px 20px 64px;
+    }
+
+    .home-banner-title {
+        font-size: 26px;
+        letter-spacing: 1px;
+    }
+
+    .home-banner-sub {
+        font-size: 15px;
+    }
+
+    .home-main {
+        padding: 44px 16px 32px;
+    }
+
+    .home-section {
+        margin-bottom: 52px;
+    }
+
+    .home-section-title {
+        font-size: 21px;
+    }
+
+    .home-intro {
+        padding: 26px 22px;
+    }
+}

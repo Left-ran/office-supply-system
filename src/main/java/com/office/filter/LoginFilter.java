@@ -27,9 +27,15 @@ public class LoginFilter implements Filter {
 
     /**
      * 无需登录即可访问的路径前缀
+     * <p>
+     * 【修改 / 排查记录】本过滤器映射的是 urlPatterns = "/*"，会拦截所有请求。
+     * 当访问 /hello 时，未登录用户会被 sendRedirect 到 login.jsp，
+     * 请求根本不会进入 HelloServlet，因此控制台看不到 init / doGet 日志。
+     * 解决方式：把实验用的 /hello 加入白名单，使其跳过登录校验。
      */
     private static final List<String> WHITE_LIST = Arrays.asList(
-            "/login.jsp", "/login", "/logout", "/css/", "/js/", "/images/", "/favicon.ico"
+            "/login.jsp", "/login", "/logout", "/css/", "/js/", "/images/", "/favicon.ico",
+            "/hello"        // 【新增】HelloServlet 实验接口，免登录访问
     );
 
     @Override

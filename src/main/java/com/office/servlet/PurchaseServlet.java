@@ -58,7 +58,7 @@ public class PurchaseServlet extends BaseServlet {
         request.setAttribute("keyword", keyword);
         request.setAttribute("status", status);
         putPage(request, page);
-        forward(request, response, "/purchase/purchaseList.jsp");
+        forward(request, response, "/WEB-INF/views/purchase/purchaseList.jsp");
     }
 
     /**
@@ -74,7 +74,7 @@ public class PurchaseServlet extends BaseServlet {
             request.setAttribute("supplierList", Collections.emptyList());
             request.setAttribute("goodsList", Collections.emptyList());
         }
-        forward(request, response, "/purchase/purchaseForm.jsp");
+        forward(request, response, "/WEB-INF/views/purchase/purchaseForm.jsp");
     }
 
     /**
@@ -88,7 +88,7 @@ public class PurchaseServlet extends BaseServlet {
             return;
         }
         request.setAttribute("order", order);
-        forward(request, response, "/purchase/purchaseDetail.jsp");
+        forward(request, response, "/WEB-INF/views/purchase/purchaseDetail.jsp");
     }
 
     /**

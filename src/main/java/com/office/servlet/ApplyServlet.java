@@ -66,7 +66,7 @@ public class ApplyServlet extends BaseServlet {
         request.setAttribute("keyword", keyword);
         request.setAttribute("status", status);
         putPage(request, page);
-        forward(request, response, "/apply/applyList.jsp");
+        forward(request, response, "/WEB-INF/views/apply/applyList.jsp");
     }
 
     /**
@@ -81,7 +81,7 @@ public class ApplyServlet extends BaseServlet {
             e.printStackTrace();
             request.setAttribute("goodsList", Collections.emptyList());
         }
-        forward(request, response, "/apply/applyForm.jsp");
+        forward(request, response, "/WEB-INF/views/apply/applyForm.jsp");
     }
 
     /**
@@ -113,7 +113,7 @@ public class ApplyServlet extends BaseServlet {
             return;
         }
         request.setAttribute("apply", apply);
-        forward(request, response, "/apply/applyDetail.jsp");
+        forward(request, response, "/WEB-INF/views/apply/applyDetail.jsp");
     }
 
     /**
